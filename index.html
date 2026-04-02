@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="Control your Spectro LED spectrogram over BLE">
+  <title>Spectro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Spectro</h1>
+    <div id="status-bar">
+      <span id="status">Disconnected</span>
+      <span id="device-name" hidden></span>
+    </div>
+    <div id="connection-buttons">
+      <button id="btn-connect">Connect</button>
+      <button id="btn-disconnect" hidden>Disconnect</button>
+    </div>
+  </header>
+
+  <main id="controls" class="disabled">
+    <section class="param-group">
+      <label>Brightness <span id="val-brightness">25</span></label>
+      <input type="range" id="seek-brightness" min="0" max="255" value="25">
+    </section>
+
+    <section class="param-group">
+      <label>Gain <span id="val-gain">8.0</span></label>
+      <input type="range" id="seek-gain" min="0" max="1000" value="158">
+    </section>
+
+    <section class="param-group">
+      <label>Attack <span id="val-attack">0.20</span></label>
+      <input type="range" id="seek-attack" min="0" max="1000" value="192">
+    </section>
+
+    <section class="param-group">
+      <label>Release <span id="val-release">0.020</span></label>
+      <input type="range" id="seek-release" min="0" max="1000" value="38">
+    </section>
+
+    <section class="param-group">
+      <label>Noise Margin <span id="val-noise">0.020</span></label>
+      <input type="range" id="seek-noise" min="0" max="1000" value="40">
+    </section>
+
+    <section class="param-group">
+      <label>Headroom <span id="val-headroom">1.5</span></label>
+      <input type="range" id="seek-headroom" min="0" max="1000" value="125">
+    </section>
+
+    <section class="param-group toggle-group">
+      <label>Peak Hold</label>
+      <label class="switch">
+        <input type="checkbox" id="switch-peak" checked>
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="color-section">
+      <h2>Colors</h2>
+      <div id="color-swatches"></div>
+      <button id="btn-gradient" class="small-btn">Gradient</button>
+    </section>
+
+    <section class="presets-section">
+      <h2>Presets</h2>
+      <div id="presets"></div>
+    </section>
+  </main>
+
+  <!-- Color picker modal -->
+  <div id="picker-overlay" hidden>
+    <div id="picker-dialog">
+      <h3 id="picker-title">Level 0 color</h3>
+      <canvas id="picker-canvas"></canvas>
+      <div id="picker-buttons">
+        <button id="picker-cancel">Cancel</button>
+        <button id="picker-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
