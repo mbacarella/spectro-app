@@ -430,7 +430,7 @@ function openColorPicker(index) {
   pickerHue = hsv[0]; pickerSat = hsv[1]; pickerVal = hsv[2];
 
   $('picker-title').textContent = 'Level ' + index + ' color';
-  $('picker-overlay').hidden = false;
+  $('picker-overlay').classList.add('open');
 
   const canvas = $('picker-canvas');
   // Set actual pixel dimensions based on displayed size
@@ -446,12 +446,12 @@ function openColorPicker(index) {
   canvas.onpointerup = pickerPointerUp;
   canvas.onpointercancel = pickerPointerUp;
 
-  $('picker-ok').onclick = () => { $('picker-overlay').hidden = true; };
+  $('picker-ok').onclick = () => { $('picker-overlay').classList.remove('open'); };
   $('picker-cancel').onclick = () => {
     currentColors[pickerIndex] = pickerSavedColor;
     setSwatchColor(pickerIndex, pickerSavedColor);
     sendCommand('C' + pickerIndex + rgbToHex6(pickerSavedColor));
-    $('picker-overlay').hidden = true;
+    $('picker-overlay').classList.remove('open');
   };
 }
 

@@ -209,10 +209,14 @@ input[type="range"]::-moz-range-thumb {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.7);
-  display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
+  display: none;
+}
+
+#picker-overlay.open {
+  display: flex;
 }
 
 #picker-dialog {
